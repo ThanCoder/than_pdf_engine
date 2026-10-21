@@ -1,4 +1,9 @@
+# 1.2.1
+
+* Upgraded Versions.
+
 # 1.2.0
+
 * Removed `bindings.FPDF_DestroyLibrary()` from `PdfImageGenerator` and `PdfReaderWorker` to prevent conflicts when using multiple isolates.
 
 ## 1.1.0
