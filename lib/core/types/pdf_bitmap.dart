@@ -8,7 +8,7 @@ class PdfBitmap {
   final int width;
   final int height;
   final Pointer<fpdf_bitmap_t__> bitmapPtr;
-  const PdfBitmap({
+  const new({
     required this.width,
     required this.height,
     required this.bitmapPtr,
@@ -19,9 +19,11 @@ class PdfPixels {
   final int width;
   final int height;
   final Uint8List pixels;
-  const PdfPixels({
+  final int stride;
+  const new({
     required this.width,
     required this.height,
     required this.pixels,
+    required this.stride,
   });
 }

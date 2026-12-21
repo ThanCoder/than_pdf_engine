@@ -17,10 +17,10 @@ mixin PdfDocExtraMixin on IPdfDocument {
 
       if (result == 0) {
         // error
-        list.add(.new(page: i, width: 0, height: 0));
+        list.add(.new(pageIndex: i, width: 0, height: 0));
       } else {
         //success
-        list.add(.new(page: i, width: size.ref.width, height: size.ref.height));
+        list.add(.new(pageIndex: i, width: size.ref.width, height: size.ref.height));
       }
 
       calloc.free(size);

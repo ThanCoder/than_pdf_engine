@@ -1,6 +1,6 @@
 part of 'pdf_reader_worker.dart';
 
-enum PdfReaderWorkerCommand { genImage, getPageSize, close }
+enum PdfReaderWorkerCommand { genImage, genRawImage, getPageSize, close }
 
 enum PdfReaderWorkerResult { success, error, unknown }
 
@@ -43,12 +43,14 @@ Future<void> _backgroundWorker((SendPort, String) args) async {
     final reply = message['reply'] as SendPort;
     final command = message['command'] as PdfReaderWorkerCommand;
 
+    // close
     if (command == .close) {
       doc.close();
       reply.send(true);
       rec.close();
       return;
     }
+    // get page size
     if (command == .getPageSize) {
       final res = doc.allPages;
       if (res.isErr) {
@@ -60,12 +62,52 @@ Future<void> _backgroundWorker((SendPort, String) args) async {
       }
       final list = res
           .unwrap()
-          .map((e) => [e.page, e.width, e.height])
+          .map((e) => [e.pageIndex, e.width, e.height])
           .toList();
       // success
       reply.send({'result': PdfReaderWorkerResult.success, 'list': list});
     }
+    // gen raw image
+    if (command == .genRawImage) {
+      final pageIndex = message['pageIndex'] as int;
+      final targetHeight = message['targetHeight'] as int;
+      final targetWidth = message['targetWidth'] as int;
 
+      final page = PdfPage(doc);
+      final pageRes = page.loadPage(pageIndex);
+      if (pageRes.isErr) {
+        reply.send({
+          'result': PdfReaderWorkerResult.error,
+          'message': pageRes.unwrapError(),
+        });
+        return;
+      }
+      final imageRes = page.renderPage(
+        targetWidth: targetWidth,
+        targetHeight: targetHeight,
+      );
+      // close page
+      page.close();
+
+      if (imageRes.isErr) {
+        reply.send({
+          'result': PdfReaderWorkerResult.error,
+          'message': imageRes.unwrapError(),
+        });
+        return;
+      }
+      final raw = imageRes.unwrap();
+
+      // success
+      reply.send({
+        'result': PdfReaderWorkerResult.success,
+        'width': raw.width,
+        'height': raw.height,
+        'stride': raw.stride,
+        'data': TransferableTypedData.fromList([raw.pixels]),
+      });
+    }
+    // gen image
     if (command == .genImage) {
       final pageIndex = message['pageIndex'] as int;
       final quality = message['quality'] as int;

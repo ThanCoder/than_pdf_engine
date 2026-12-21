@@ -103,7 +103,11 @@ class PdfReaderWorker {
         final list = <PageSize>[];
         for (var p in rawList) {
           list.add(
-            .new(page: p[0], width: p[1] as double, height: p[2] as double),
+            .new(
+              pageIndex: p[0],
+              width: p[1] as double,
+              height: p[2] as double,
+            ),
           );
         }
         return Ok(list);
@@ -162,6 +166,82 @@ class PdfReaderWorker {
       if (result == .success) {
         final data = map['data'] as TransferableTypedData;
         return Ok(data.materialize().asUint8List());
+      }
+
+      return Err('Unknown Error!');
+    } catch (e) {
+      return Err(e.toString());
+    } finally {
+      rec.close();
+    }
+  }
+
+  /// raw image
+  ///
+  /// ```dart
+  /// import 'dart:ui' as ui;
+  ///
+  /// Future`<ui.Image>` decodePixels(PdfPixels pdf) async {
+  ///   final completer = Completer`<ui.Image>`();
+  ///
+  ///   ui.decodeImageFromPixels(
+  ///     pdf.pixels,
+  ///     pdf.width,
+  ///     pdf.height,
+  ///     ui.PixelFormat.bgra8888,
+  ///     completer.complete,
+  ///   );
+  ///
+  ///   return completer.future;
+  /// }
+  /// FutureBuilder`<ui.Image>`(
+  ///   future: decodePixels(pdfPixels),
+  ///   builder: (context, snapshot) {
+  ///     if (!snapshot.hasData) {
+  ///       return const CircularProgressIndicator();
+  ///     }
+  ///
+  ///     return RawImage(image: snapshot.data);
+  ///   },
+  /// )
+  /// ```
+  Future<Result<PdfPixels, String>> getRawImage(
+    int pageIndex, {
+    int targetWidth = 0,
+    int targetHeight = 0,
+  }) async {
+    final workerPort = _workerPort;
+
+    if (workerPort == null) {
+      return Err('PDF reader is not opened');
+    }
+
+    final rec = ReceivePort();
+    try {
+      workerPort.send({
+        'reply': rec.sendPort,
+        'command': PdfReaderWorkerCommand.genRawImage,
+        'pageIndex': pageIndex,
+        'targetWidth': targetWidth,
+        'targetHeight': targetHeight,
+      });
+
+      final map = await rec.first as Map;
+      final result = map['result'] as PdfReaderWorkerResult;
+
+      if (result == .error) {
+        final message = map['message'] as String;
+        return Err(message);
+      }
+      if (result == .success) {
+        final data = map['data'] as TransferableTypedData;
+        final pixels = data.materialize().asUint8List();
+        final width = map['width'] as int;
+        final height = map['height'] as int;
+        final stride = map['stride'] as int;
+        return Ok(
+          .new(width: width, height: height, pixels: pixels, stride: stride),
+        );
       }
 
       return Err('Unknown Error!');

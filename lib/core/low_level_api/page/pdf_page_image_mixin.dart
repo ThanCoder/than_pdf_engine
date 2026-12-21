@@ -181,6 +181,7 @@ mixin PdfPageImageMixin on IPdfPage {
           width: bitmap.unwrap().width,
           height: bitmap.unwrap().height,
           pixels: bytes,
+          stride: stride,
         ),
       );
     } catch (e) {

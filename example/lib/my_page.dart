@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:than_pdf_engine/core/high_level_api/reader_worker/pdf_reader_worker.dart';
 import 'package:than_pdf_engine/core/models/page_size.dart';
+import 'package:than_pdf_engine_example/page_cache.dart';
 import 'package:than_pdf_engine_example/pdf_page_item.dart';
 
 class MyPage extends StatefulWidget {
@@ -22,7 +23,7 @@ class _MyPageState extends State<MyPage> {
   @override
   void dispose() {
     _worker.close();
-
+    _pageCache.clearAll();
     super.dispose();
   }
 
@@ -32,6 +33,7 @@ class _MyPageState extends State<MyPage> {
   bool _isError = false;
   String _err = '';
   List<PageSize> _pages = [];
+  final _pageCache = PageCache({});
   final _scrollNoti = ValueNotifier(true);
 
   void _init() async {
@@ -86,25 +88,30 @@ class _MyPageState extends State<MyPage> {
     return NotificationListener(
       onNotification: (notification) {
         if (notification is ScrollStartNotification) {
-          print('Scroll Start');
+          // print('Scroll Start');
           _scrollNoti.value = false;
         }
 
         if (notification is ScrollEndNotification) {
-          print('Scroll End');
+          // print('Scroll End');
           _scrollNoti.value = true;
         }
 
         return false;
       },
-      child: ListView.builder(
-        controller: _controller,
-        itemCount: _pages.length,
-        itemBuilder: (context, index) => PdfPageItem(
-          worker: _worker,
-          page: _pages[index],
-          scrollNoti: _scrollNoti,
-        ),
+      child: _listWidget(),
+    );
+  }
+
+  ListView _listWidget() {
+    return ListView.builder(
+      controller: _controller,
+      itemCount: _pages.length,
+      itemBuilder: (context, index) => PdfPageItem(
+        worker: _worker,
+        page: _pages[index],
+        scrollNoti: _scrollNoti,
+        pageCache: _pageCache,
       ),
     );
   }
