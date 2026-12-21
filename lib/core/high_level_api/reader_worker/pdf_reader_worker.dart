@@ -77,6 +77,7 @@ class PdfReaderWorker {
     }
   }
 
+  /// get all pdf sizes
   Future<Result<List<PageSize>, String>> getAllPageSizes() async {
     final workerPort = _workerPort;
 
@@ -287,6 +288,6 @@ class PdfReaderWorker {
       }
     }
 
-    pdfium.FPDF_DestroyLibrary();
+    // pdfium.FPDF_DestroyLibrary();
   }
 }
