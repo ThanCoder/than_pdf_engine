@@ -24,7 +24,7 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
   ///```
   ///
   Result<bool, PdfiumStatus> open(Uint8List data, {String? password}) {
-    bindings.FPDF_InitLibrary();
+    pdfium.FPDF_InitLibrary();
     // PDF data အတွက် native memory allocate
     _data = malloc<UnsignedChar>(data.length);
     _dataSize = data.length;
@@ -37,14 +37,14 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
     }
 
     // _doc = FPDF_LoadDocument(_path.cast<Char>(), _password.cast<Char>());
-    _doc = bindings.FPDF_LoadMemDocument(
+    _doc = pdfium.FPDF_LoadMemDocument(
       _data!.cast<Void>(),
       _dataSize,
       _password.cast<Char>(),
     );
 
     if (_doc == nullptr) {
-      final status = PdfiumStatus.fromCode(bindings.FPDF_GetLastError());
+      final status = PdfiumStatus.fromCode(pdfium.FPDF_GetLastError());
 
       malloc.free(_data!);
       _data = nullptr;
@@ -66,7 +66,7 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
   /// free memory
   void close() {
     if (_doc != nullptr) {
-      bindings.FPDF_CloseDocument(_doc);
+      pdfium.FPDF_CloseDocument(_doc);
       _doc = nullptr;
     }
 
@@ -79,7 +79,5 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
       _password = nullptr;
     }
     _isOpened = false;
-
-    bindings.FPDF_DestroyLibrary();
   }
 }

@@ -34,7 +34,7 @@ class PdfPage extends IPdfPage with PdfPageImageMixin {
   ///```
   ///
   Result<bool, String> loadPage(int pageIndex) {
-    _page = bindings.FPDF_LoadPage(_document._doc, pageIndex);
+    _page = pdfium.FPDF_LoadPage(_document._doc, pageIndex);
 
     if (_page == nullptr) {
       return Err('Failed to load page $pageIndex:');
@@ -49,7 +49,7 @@ class PdfPage extends IPdfPage with PdfPageImageMixin {
   ///Parameters: page - Handle to the loaded page. Return value: None.
   void close() {
     if (_page != nullptr) {
-      bindings.FPDF_ClosePage(_page);
+      pdfium.FPDF_ClosePage(_page);
       _page = nullptr;
     }
     _isLoaded = false;

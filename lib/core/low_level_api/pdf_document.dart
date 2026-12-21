@@ -5,10 +5,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:pdfium_dart/pdfium_dart.dart';
 import 'package:than_pdf_engine/core/types/result.dart';
-import 'package:than_pdf_engine/than_pdf_engine.dart';
-import 'package:than_pdf_engine/than_pdf_engine_bindings_generated.dart';
 import 'package:image/image.dart' as img;
+import 'package:than_pdf_engine/than_pdf_engine.dart';
 
 part 'page/pdf_page.dart';
 part 'logic/pdf_doc_extra_mixin.dart';

@@ -23,7 +23,7 @@ Future<void> _pdfImageGeneratorWorker(SendPort port) async {
   final rec = ReceivePort();
   port.send(rec.sendPort);
 
-  bindings.FPDF_InitLibrary();
+  pdfium.FPDF_InitLibrary();
 
   rec.listen((message) {
     if (message is! Map) return;
@@ -33,7 +33,7 @@ Future<void> _pdfImageGeneratorWorker(SendPort port) async {
 
     //close isolate
     if (command == .close) {
-      // bindings.FPDF_DestroyLibrary();
+      // pdfium.FPDF_DestroyLibrary();
       rec.close();
       reply.send(true);
       return;

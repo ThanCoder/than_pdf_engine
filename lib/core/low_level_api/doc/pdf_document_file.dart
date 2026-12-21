@@ -25,7 +25,6 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
   ///```
   ///
   Result<bool, PdfiumStatus> open(String path, {String? password}) {
-    bindings.FPDF_InitLibrary();
     // final config = calloc<FPDF_LIBRARY_CONFIG_>();
     // config.ref.m_v8EmbedderSlot
     // FPDF_InitLibraryWithConfig(config)
@@ -35,8 +34,7 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
       _password = password.toNativeUtf8();
     }
 
-    _doc = bindings.FPDF_LoadDocument(_path.cast<Char>(), _password.cast<Char>());
-
+    _doc = pdfium.FPDF_LoadDocument(_path.cast<Char>(), _password.cast<Char>());
     if (_doc == nullptr) {
       if (_path != nullptr) {
         malloc.free(_path);
@@ -47,7 +45,7 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
         malloc.free(_password);
         _password = nullptr;
       }
-      final status = PdfiumStatus.fromCode(bindings.FPDF_GetLastError());
+      final status = PdfiumStatus.fromCode(pdfium.FPDF_GetLastError());
 
       return Err(status);
     }
@@ -69,11 +67,11 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
       _password = nullptr;
     }
     if (_doc != nullptr) {
-      bindings.FPDF_CloseDocument(_doc);
+      pdfium.FPDF_CloseDocument(_doc);
       _doc = nullptr;
     }
     if (destroyPdfiumLib) {
-      bindings.FPDF_DestroyLibrary();
+      pdfium.FPDF_DestroyLibrary();
     }
   }
 }

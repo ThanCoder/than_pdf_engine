@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_print
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:than_pdf_engine_example/my_page.dart';
 import 'package:than_pkg/than_pkg.dart' show ThanPkg;
 
@@ -55,6 +55,8 @@ class _MyAppState extends State<MyApp> {
     );
   }
 
+  final _pdfPath = '/home/thancoder/Documents/PDF';
+
   Center _content() {
     return Center(
       child: Column(
@@ -62,19 +64,24 @@ class _MyAppState extends State<MyApp> {
         children: [
           TextButton(
             child: Text('Test'),
-            onPressed: () => goPage('/home/thancoder/Documents/pdf/test.pdf'),
+            onPressed: () => goPage(
+              '$_pdfPath/HarryPotter_or_Hogwartsရဲ့မှော်ပညာလောကထဲကJohnရဲ့စွန့်စားခန်းများ.pdf',
+            ),
           ),
           TextButton(
             child: Text('Test 1'),
-            onPressed: () => goPage('/home/thancoder/Documents/pdf/test1.pdf'),
+            onPressed: () =>
+                goPage('$_pdfPath/Lord of the Mysteries-ch-1-310.pdf'),
           ),
           TextButton(
             child: Text('Test 2'),
-            onPressed: () => goPage('/home/thancoder/Documents/pdf/test2.pdf'),
+            onPressed: () => goPage(
+              '$_pdfPath/money-spent-in-the-land-of-the-dead-1691980896921.pdf',
+            ),
           ),
           TextButton(
             child: Text('Test 3'),
-            onPressed: () => goPage('/home/thancoder/Documents/pdf/test3.pdf'),
+            onPressed: () => goPage('$_pdfPath/test3.pdf'),
           ),
           TextButton(
             onPressed: () => goPage('/storage/emulated/0/test.pdf'),

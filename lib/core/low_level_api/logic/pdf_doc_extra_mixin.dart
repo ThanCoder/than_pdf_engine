@@ -13,7 +13,7 @@ mixin PdfDocExtraMixin on IPdfDocument {
     for (var i = 0; i < pageCount; i++) {
       final size = calloc<FS_SIZEF_>();
 
-      final result = bindings.FPDF_GetPageSizeByIndexF(_doc, i, size);
+      final result = pdfium.FPDF_GetPageSizeByIndexF(_doc, i, size);
 
       if (result == 0) {
         // error
@@ -35,6 +35,6 @@ mixin PdfDocExtraMixin on IPdfDocument {
   /// Return value:
   /// Total number of pages in the document.
   int get pageCount {
-    return bindings.FPDF_GetPageCount(_doc);
+    return pdfium.FPDF_GetPageCount(_doc);
   }
 }

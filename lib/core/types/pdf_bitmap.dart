@@ -2,7 +2,7 @@
 import 'dart:ffi';
 import 'dart:typed_data';
 
-import 'package:than_pdf_engine/than_pdf_engine_bindings_generated.dart';
+import 'package:pdfium_dart/pdfium_dart.dart';
 
 class PdfBitmap {
   final int width;

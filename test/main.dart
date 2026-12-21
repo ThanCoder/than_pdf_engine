@@ -8,7 +8,6 @@ import 'package:ffi/ffi.dart';
 import 'package:than_pdf_engine/core/low_level_api/pdf_document.dart';
 import 'package:than_pdf_engine/core/types/result.dart';
 import 'package:than_pdf_engine/than_pdf_engine.dart';
-import 'package:than_pdf_engine/than_pdf_engine_bindings_generated.dart';
 
 void main() async {
   final path =

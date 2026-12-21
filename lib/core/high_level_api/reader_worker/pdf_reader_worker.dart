@@ -13,6 +13,10 @@ class PdfReaderWorker {
   Isolate? _isolate;
   SendPort? _workerPort;
 
+  final bool showDebugLog;
+
+  PdfReaderWorker({this.showDebugLog = true});
+
   /// open pdf doc file
   ///
   /// if `error` -> it will call auto close
@@ -58,10 +62,15 @@ class PdfReaderWorker {
       }
       // unknow error
       _isolate?.kill();
-      print('[PdfReaderWorker:open]: `Unknown Error`');
+      if (showDebugLog) {
+        print('[PdfReaderWorker:open]: `Unknown Error`');
+      }
       return Err(.new(message: 'Unknown Error'));
     } catch (e) {
-      print('[PdfReaderWorker:open]: error - `$e`');
+      if (showDebugLog) {
+        print('[PdfReaderWorker:open]: error - `$e`');
+      }
+
       return Err(.new(message: e.toString()));
     } finally {
       rec.close();
@@ -179,8 +188,7 @@ class PdfReaderWorker {
     });
 
     try {
-      // await rec.first.timeout(const Duration(seconds: 5));
-    } finally {
+      await rec.first;
       rec.close();
 
       _isolate?.kill(priority: Isolate.immediate);
@@ -188,6 +196,17 @@ class PdfReaderWorker {
       _workerPort = null;
 
       print('[PdfReaderWorker:close]: Isolate Closed');
+    } catch (_) {
+      rec.close();
+
+      _isolate?.kill(priority: Isolate.immediate);
+      _isolate = null;
+      _workerPort = null;
+      if (showDebugLog) {
+        print('[PdfReaderWorker:close]: Isolate Closed');
+      }
     }
+
+    pdfium.FPDF_DestroyLibrary();
   }
 }

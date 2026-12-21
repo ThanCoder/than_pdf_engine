@@ -1,14 +1,14 @@
 # 1.2.1
 
-* Upgraded Versions.
+- Upgraded Versions.
 
 # 1.2.0
 
-* Removed `bindings.FPDF_DestroyLibrary()` from `PdfImageGenerator` and `PdfReaderWorker` to prevent conflicts when using multiple isolates.
+- Removed `pdfium.FPDF_DestroyLibrary()` from `PdfImageGenerator` and `PdfReaderWorker` to prevent conflicts when using multiple isolates.
 
 ## 1.1.0
 
-* Fixed `PdfImageGenerator`
+- Fixed `PdfImageGenerator`
 
 ## 1.0.0
 
@@ -56,28 +56,35 @@ PNG / JPEG
 
 ## 0.5.0
 
-* Fixed Error `PdfThumbnailGenerator` -> `App Force Closed.`
+- Fixed Error `PdfThumbnailGenerator` -> `App Force Closed.`
+
 # 0.4.0
 
 ## Dart
 
-* Deprecated `requestPageImageJpg`
-* Added `requestPageImage`
+- Deprecated `requestPageImageJpg`
+- Added `requestPageImage`
 
 ## Native C++
 
-* Added `pdf_page_renderToPngWH`
-* Added `pdf_page_free_renderToPngWH`
-* Changed `pdf_core_getAllPageSizes` -> `C++ Codes`
+- Added `pdf_page_renderToPngWH`
+- Added `pdf_page_free_renderToPngWH`
+- Changed `pdf_core_getAllPageSizes` -> `C++ Codes`
+
 # 0.3.0
-* Added `PdfThumbnailGenerator`
--
-* Fixed `PdfCore:genThumbnailJpg` - changed -> `PdfThumbnailGenerator:generate`
-* Fixed `PdfCore:genThumbnailPng` - changed -> `PdfThumbnailGenerator:generate`
-* Fixed `PdfBackgroundWorker` - background function error.
+
+- Added `PdfThumbnailGenerator`
+
+*
+
+- Fixed `PdfCore:genThumbnailJpg` - changed -> `PdfThumbnailGenerator:generate`
+- Fixed `PdfCore:genThumbnailPng` - changed -> `PdfThumbnailGenerator:generate`
+- Fixed `PdfBackgroundWorker` - background function error.
+
 # 0.2.1
-* Fixed `Auto Force Close App Error` -> `PdfCore:genThumbnailJpg`
+
+- Fixed `Auto Force Close App Error` -> `PdfCore:genThumbnailJpg`
 
 ## 0.1.0
 
-* initial release.
+- initial release.

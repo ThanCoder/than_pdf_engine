@@ -17,7 +17,8 @@ Future<void> _backgroundWorker((SendPort, String) args) async {
   final rec = ReceivePort();
   final (port, path) = args;
 
-  bindings.FPDF_InitLibrary();
+  pdfium.FPDF_InitLibrary();
+  // pdfium.FPDF_InitLibraryWithConfig()
 
   final doc = PdfDocumentFile();
   final docRes = doc.open(path);
@@ -28,7 +29,7 @@ Future<void> _backgroundWorker((SendPort, String) args) async {
       'message': docRes.unwrapError().toString(),
     });
     rec.close();
-    bindings.FPDF_DestroyLibrary();
+    pdfium.FPDF_DestroyLibrary();
     return;
   }
 
@@ -44,7 +45,6 @@ Future<void> _backgroundWorker((SendPort, String) args) async {
 
     if (command == .close) {
       doc.close();
-      // bindings.FPDF_DestroyLibrary();
       reply.send(true);
       rec.close();
       return;

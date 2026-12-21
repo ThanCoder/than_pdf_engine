@@ -45,9 +45,12 @@ mixin PdfPageImageMixin on IPdfPage {
     if (res.isErr) {
       return Err(res.unwrapError());
     }
-    File(path).writeAsBytesSync(res.unwrap());
-
-    return Ok(true);
+    try {
+      File(path).writeAsBytesSync(res.unwrap());
+      return Ok(true);
+    } catch (e) {
+      return Err(e.toString());
+    }
   }
 
   /// Render Page Image
@@ -140,7 +143,7 @@ mixin PdfPageImageMixin on IPdfPage {
     }
 
     try {
-      bindings.FPDFBitmap_FillRect(
+      pdfium.FPDFBitmap_FillRect(
         bitmap.unwrap().bitmapPtr,
         0,
         0,
@@ -148,7 +151,7 @@ mixin PdfPageImageMixin on IPdfPage {
         bitmap.unwrap().height,
         0xFFFFFFFF,
       );
-      bindings.FPDF_RenderPageBitmap(
+      pdfium.FPDF_RenderPageBitmap(
         bitmap.unwrap().bitmapPtr,
         _page,
         0,
@@ -159,8 +162,8 @@ mixin PdfPageImageMixin on IPdfPage {
         0,
       );
 
-      final buffer = bindings.FPDFBitmap_GetBuffer(bitmap.unwrap().bitmapPtr);
-      final stride = bindings.FPDFBitmap_GetStride(bitmap.unwrap().bitmapPtr);
+      final buffer = pdfium.FPDFBitmap_GetBuffer(bitmap.unwrap().bitmapPtr);
+      final stride = pdfium.FPDFBitmap_GetStride(bitmap.unwrap().bitmapPtr);
 
       if (buffer == nullptr || stride <= 0) {
         throw StateError('Failed to get bitmap data');
@@ -190,7 +193,7 @@ mixin PdfPageImageMixin on IPdfPage {
 
   /// free low level api
   void freeLowLevelBitmap(PdfBitmap bitmap) {
-    bindings.FPDFBitmap_Destroy(bitmap.bitmapPtr);
+    pdfium.FPDFBitmap_Destroy(bitmap.bitmapPtr);
   }
 
   /// Low Level Bitmap
@@ -215,8 +218,8 @@ mixin PdfPageImageMixin on IPdfPage {
     int targetWidth = 0,
     int targetHeight = 0,
   }) {
-    final pageWidth = bindings.FPDF_GetPageWidth(_page);
-    final pageHeight = bindings.FPDF_GetPageHeight(_page);
+    final pageWidth = pdfium.FPDF_GetPageWidth(_page);
+    final pageHeight = pdfium.FPDF_GetPageHeight(_page);
     int width;
     int height;
 
@@ -234,7 +237,7 @@ mixin PdfPageImageMixin on IPdfPage {
       height = pageHeight.ceil();
     }
     // print('[createLowLevelBitmap] width: $width - height: $height');
-    final bitmap = bindings.FPDFBitmap_Create(width, height, 1);
+    final bitmap = pdfium.FPDFBitmap_Create(width, height, 1);
     if (bitmap == nullptr) {
       return Err('Failed to create bitmap');
     }
