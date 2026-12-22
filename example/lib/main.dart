@@ -1,10 +1,11 @@
 // ignore_for_file: avoid_print
 import 'package:material_ui/material_ui.dart';
+import 'package:than_pdf_engine/core/high_level_api/multi_worker/pdf_multi_worker.dart';
 import 'package:than_pdf_engine_example/my_page.dart';
 import 'package:than_pkg/than_pkg.dart' show ThanPkg;
 
 void main() {
-  runApp(MaterialApp(theme: ThemeData.dark(), home: const MyApp()));
+  runApp(MaterialApp(theme: ThemeData.light(), home: const MyApp()));
 }
 
 class MyApp extends StatefulWidget {
@@ -20,38 +21,62 @@ class _MyAppState extends State<MyApp> {
     return Scaffold(body: _content(), floatingActionButton: button());
   }
 
-  FloatingActionButton button() {
-    return FloatingActionButton(
-      onPressed: () async {
-        try {
-          if (!await ThanPkg.platform.isStoragePermissionGranted()) {
-            await ThanPkg.platform.requestStoragePermission();
-          }
-          // final g = PdfThumbnailGenerator.instance;
+  final mt = MultiWorker();
+  final path = '/home/thancoder/Documents/PDF';
 
-          // final dir = Directory('/home/thancoder/Documents/Docs');
-          // final outDir = Directory('${dir.path}/thumbnails');
-          // if (!outDir.existsSync()) {
-          //   outDir.createSync(recursive: false);
-          // }
-          // for (var file in dir.listSync(followLinks: false)) {
-          //   final name = file.getName();
-          //   if (!name.endsWith('.pdf')) continue;
-          //   print('$name: Starting...');
+  Widget button() {
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        FloatingActionButton(
+          heroTag: 'Init',
+          onPressed: () async {
+            try {
+              if (!await ThanPkg.platform.isStoragePermissionGranted()) {
+                await ThanPkg.platform.requestStoragePermission();
+              }
 
-          //   final res = await g.generate(
-          //     file.path,
-          //     '${outDir.path}/$name.jpg',
-          //     overrideImage: true,
-          //     height: 200,
-          //     width: 200,
-          //   );
-          //   print('$name: $res');
-          // }
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-      },
+              await mt.init();
+              // final pdfOpRs = await mt.openPdf(
+              //   '$path/Lord of the Mysteries-ch-1-310.pdf',
+              // );
+              // pdfOpRs.onResult(onErr: print, onOk: print);
+
+              // final pdf2OpRs = await mt.openPdf('$path/openclaw-book.pdf');
+              // pdf2OpRs.onResult(onErr: print, onOk: print);
+
+              final pdf1Res = await mt.openedPdfs;
+              pdf1Res.onResult(onErr: print, onOk: print);
+
+              final closeRes = await mt.closePdf(2);
+              closeRes.onResult(onErr: print, onOk: print);
+
+              final pdfRes = await mt.openedPdfs;
+              pdfRes.onResult(onErr: print, onOk: print);
+
+              final pagesRes = await mt.getPageCount(3);
+              pagesRes.onResult(onErr: print, onOk: print);
+
+              // gen pdf
+              // final genRes = await mt.generate(
+              //   '$path/Lord of the Mysteries-ch-1-310.pdf',
+              //   outPath: '$path/gen.jpg',
+              // );
+              // genRes.onResult(onErr: print, onOk: print);
+            } catch (e) {
+              debugPrint(e.toString());
+            }
+          },
+        ),
+        FloatingActionButton(
+          heroTag: 'dispose',
+          onPressed: () async {
+            final res = await mt.dispose();
+            res.onResult(onErr: print, onOk: print);
+          },
+          child: Text('Dispose'),
+        ),
+      ],
     );
   }
 
@@ -84,7 +109,7 @@ class _MyAppState extends State<MyApp> {
             onPressed: () => goPage('$_pdfPath/test3.pdf'),
           ),
           TextButton(
-            onPressed: () => goPage('/storage/emulated/0/test.pdf'),
+            onPressed: () => goPage('/storage/emulated/0/ts.pdf'),
             child: Text('Android Small Pdf'),
           ),
           TextButton(

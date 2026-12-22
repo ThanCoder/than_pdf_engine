@@ -8,6 +8,8 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
   bool get isOpened => _isOpened;
 
   bool _isOpened = false;
+  @override
+  String get source => '';
 
   Pointer<UnsignedChar>? _data;
   int _dataSize = 0;
@@ -24,7 +26,6 @@ class PdfDocumentMem extends IPdfDocument with PdfDocExtraMixin {
   ///```
   ///
   Result<bool, PdfiumStatus> open(Uint8List data, {String? password}) {
-    pdfium.FPDF_InitLibrary();
     // PDF data အတွက် native memory allocate
     _data = malloc<UnsignedChar>(data.length);
     _dataSize = data.length;

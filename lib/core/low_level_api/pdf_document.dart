@@ -23,4 +23,5 @@ sealed class IPdfDocument {
   Pointer<fpdf_document_t__> get _doc;
 
   bool get isOpened;
+  String get source;
 }

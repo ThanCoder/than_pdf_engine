@@ -7,8 +7,11 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
   @override
   bool get isOpened => _isOpened;
 
-  bool _isOpened = false;
+  @override
+  String get source => _openedPath;
+  String _openedPath = '';
 
+  bool _isOpened = false;
   Pointer _path = nullptr;
   Pointer _password = nullptr;
 
@@ -28,7 +31,7 @@ class PdfDocumentFile extends IPdfDocument with PdfDocExtraMixin {
     // final config = calloc<FPDF_LIBRARY_CONFIG_>();
     // config.ref.m_v8EmbedderSlot
     // FPDF_InitLibraryWithConfig(config)
-
+    _openedPath = path;
     _path = path.toNativeUtf8();
     if (password != null) {
       _password = password.toNativeUtf8();

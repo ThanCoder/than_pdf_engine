@@ -7,6 +7,9 @@ class PdfDocumentMem64 extends IPdfDocument with PdfDocExtraMixin {
   @override
   bool get isOpened => _isOpened;
 
+  @override
+  String get source => '';
+
   bool _isOpened = false;
 
   Pointer<UnsignedChar>? _data;

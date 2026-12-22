@@ -5,6 +5,7 @@ import 'dart:ffi';
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
+import 'package:than_pdf_engine/core/high_level_api/multi_worker/pdf_multi_worker.dart';
 import 'package:than_pdf_engine/core/low_level_api/pdf_document.dart';
 import 'package:than_pdf_engine/core/types/result.dart';
 import 'package:than_pdf_engine/than_pdf_engine.dart';
@@ -12,8 +13,8 @@ import 'package:than_pdf_engine/than_pdf_engine.dart';
 void main() async {
   final path =
       '/home/thancoder/Documents/pdf/၁၉၆၈ခုနှစ်တွင်အင်မော်တယ်တစ်ပါးဖြစ်လာခြင်း_Book_1_3.pdf';
-  await openOne(path);
-  // await genImage();
+  final mt = MultiWorker();
+  await mt.init();
 }
 
 Future<void> openOne(String path) async {
@@ -22,7 +23,7 @@ Future<void> openOne(String path) async {
   final res = await reader.open(path);
 
   if (res.isErr) {
-    print('open Error: ${res.unwrapError().status}');
+    print('open Error: ${res.unwrapError()}');
     return;
   }
 
