@@ -20,7 +20,9 @@ mixin PdfDocExtraMixin on IPdfDocument {
         list.add(.new(pageIndex: i, width: 0, height: 0));
       } else {
         //success
-        list.add(.new(pageIndex: i, width: size.ref.width, height: size.ref.height));
+        list.add(
+          .new(pageIndex: i, width: size.ref.width, height: size.ref.height),
+        );
       }
 
       calloc.free(size);

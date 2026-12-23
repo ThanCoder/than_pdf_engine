@@ -1,3 +1,7 @@
+# 1.3.0
+
+- Added `PdfMultiWorker`
+
 # 1.2.1
 
 - Upgraded Versions.

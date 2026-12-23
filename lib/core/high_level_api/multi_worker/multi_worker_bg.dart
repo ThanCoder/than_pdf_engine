@@ -347,9 +347,5 @@ void _genPdfThumbnailTask(SendPort mainPort, _MsgData map, int reqId) {
   doc.close();
 
   // success
-  mainPort.send({
-    'reqId': reqId,
-    'success': true,
-    'message': 'Generated',
-  });
+  mainPort.send({'reqId': reqId, 'success': true, 'message': 'Generated'});
 }
