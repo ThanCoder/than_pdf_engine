@@ -20,7 +20,7 @@ void main() async {
 Future<void> openOne(String path) async {
   final reader = PdfReaderWorker();
 
-  final res = await reader.open(path);
+  final res = await reader.open(.file(File(path)));
 
   if (res.isErr) {
     print('open Error: ${res.unwrapError()}');

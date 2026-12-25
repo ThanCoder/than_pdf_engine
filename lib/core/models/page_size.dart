@@ -21,6 +21,14 @@ class PageSize {
     );
   }
 
+  PageSize copyWith({int? pageIndex, double? width, double? height}) {
+    return PageSize(
+      pageIndex: pageIndex ?? this.pageIndex,
+      width: width ?? this.width,
+      height: height ?? this.height,
+    );
+  }
+
   @override
   String toString() =>
       '''PageSize(pageIndex: $pageIndex, width: $width, height: $height)''';

@@ -1,3 +1,7 @@
+# 1.4.0
+
+- Modified `PdfMultiWorker`
+
 # 1.3.0
 
 - Added `PdfMultiWorker`

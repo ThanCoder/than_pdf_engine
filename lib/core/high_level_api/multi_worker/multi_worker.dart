@@ -74,9 +74,13 @@ class MultiWorker {
 
   /// open pdf
   ///
+  ///.file(file)
+  ///
+  ///.network(url)
+  ///
   /// Return -> PDF Opened ID
   ///
-  Future<Result<int, String>> openPdf(String path) async {
+  Future<Result<int, String>> openPdf(PdfSource source) async {
     final rx = _bgPort;
     if (rx == null) return Err('background port is null');
     final reqId = ++_reqId;
@@ -86,7 +90,8 @@ class MultiWorker {
     rx.send({
       'reqId': reqId,
       'command': MultiWorkerCommand.openPdf,
-      'path': path,
+      if (source case PdfFileSource(file: final val)) 'path': val.path,
+      if (source case PdfNetworkSource(url: final val)) 'url': val,
     });
 
     try {

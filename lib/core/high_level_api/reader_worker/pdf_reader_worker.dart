@@ -28,9 +28,9 @@ class PdfReaderWorker {
   /// await Future.delayed(Duration(seconds: 3));
   /// await reader.close();
   /// ```
-  Future<Result<int, String>> open(String path) async {
+  Future<Result<int, String>> open(PdfSource source) async {
     await _worker.w1.init();
-    final openRes = await _worker.w1.openPdf(path);
+    final openRes = await _worker.w1.openPdf(source);
     if (openRes.isOk) {
       _pdfId = openRes.unwrap();
     }
